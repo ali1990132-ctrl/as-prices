@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اشتراكات A&amp;S TV</title>
+<style>
+body{margin:0;background:linear-gradient(#06142f,#020816);min-height:100vh;color:#fff;font-family:system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px}
+h1{text-align:center;color:#29b6ff;margin:8px 0 18px}
+h2{font-size:17px;margin:22px 0 10px}
+.plan,.pay{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0b1d40;border:1px solid #1668c9;border-radius:14px;padding:14px;margin-bottom:10px;color:#fff;text-decoration:none}
+.plan b{color:#5fd0ff;font-size:19px;white-space:nowrap}
+small{display:block;color:#9cc4f5;margin-top:4px}
+#wa{display:block;text-align:center;background:#12a150;color:#fff;text-decoration:none;border-radius:14px;padding:14px;margin-top:18px;font-size:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>اشتراكات A&amp;S TV</h1>
+<div id="plans"></div>
+<h2>طرق الدفع</h2>
+<div id="pays"></div>
+<a id="wa">راسلنا على واتساب</a>
+</main>
+<script>
+"use strict";
+const el=(t,p)=>Object.assign(document.createElement(t),p);
+fetch("content.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  let n=String(d.whatsapp||"").replace(/\D/g,"");
+  if(n.startsWith("0")) n="964"+n.slice(1);
+  const link=msg=>"https://wa.me/"+n+"?text="+encodeURIComponent(msg);
+  document.getElementById("plans").replaceChildren(...(d.plans||[]).map(p=>{
+    const a=el("a",{className:"plan",href:link("أريد "+(p.name||"")+" ("+(p.duration||"")+") بسعر "+(p.price||"")+" د.ع")});
+    const t=el("div",{textContent:p.name||""});t.append(el("small",{textContent:p.duration||""}));
+    a.append(t,el("b",{textContent:Number(p.price).toLocaleString("en")+" د.ع"}));return a;
+  }));
+  document.getElementById("pays").replaceChildren(...(d.payments||[]).map(p=>{
+    const box=el("div",{className:"pay"});box.append(el("span",{textContent:p.name||""}),el("span",{textContent:p.details||""}));return box;
+  }));
+  document.getElementById("wa").href=link("أريد الاستفسار عن الاشتراك");
+}).catch(()=>{document.getElementById("plans").textContent="تعذّر تحميل الأسعار، حاول مرة ثانية"});
+</script>
+</body>
+</html>

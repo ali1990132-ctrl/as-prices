@@ -1,0 +1,17 @@
+{
+  "whatsapp": "07711608207",
+  "plans": [
+    {"name": "تجربة", "duration": "12 ساعة", "price": "1000"},
+    {"name": "اشتراك شهر", "duration": "شهر", "price": "5000"},
+    {"name": "اشتراك 3 أشهر", "duration": "3 أشهر", "price": "10000"},
+    {"name": "اشتراك 6 أشهر", "duration": "6 أشهر", "price": "15000"},
+    {"name": "اشتراك سنة", "duration": "سنة", "price": "25000"}
+  ],
+  "payments": [
+    {"name": "زين كاش", "details": ""},
+    {"name": "ماستر", "details": ""},
+    {"name": "كارت آسيا", "details": ""}
+  ],
+  "store": [],
+  "ads": []
+}
